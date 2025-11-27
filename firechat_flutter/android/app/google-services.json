@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1088990393962",
+    "project_id": "firechat-flutter-6443c",
+    "storage_bucket": "firechat-flutter-6443c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1088990393962:android:53f510e4e824da5123bc13",
+        "android_client_info": {
+          "package_name": "com.example.firechat_flutter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC6vYtg51aXty3bYa2Gk6sKkgEOQKH16es"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
