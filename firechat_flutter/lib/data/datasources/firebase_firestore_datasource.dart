@@ -86,7 +86,7 @@ class FirebaseFirestoreDataSourceImpl implements FirebaseFirestoreDataSource {
   @override
   Future<void> updateUser(UserEntity user) async {
     final UserModel userModel = user.toUserModel();
-    log('userModel: ${userModel.toJson()}');
+   
     await firestore
         .collection('users')
         .doc(user.uid)
