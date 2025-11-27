@@ -13,8 +13,12 @@ class UserRepositoryImpl implements UserRepository {
   });
 
   @override
-  Future<UserEntity> getUser(String uid) {
+  Future<UserEntity?> getUser(String uid) async {
     return firestoreDataSource.getUser(uid);
+  }
+  @override
+  Future<UserEntity> createUser(String uid, Map<String, dynamic> data) async {
+    return firestoreDataSource.createUser(uid, data);
   }
 
   @override
@@ -44,10 +48,17 @@ class UserRepositoryImpl implements UserRepository {
   @override
   Future<List<UserEntity>> getFriends(String uid) async {
     final user = await getUser(uid);
+    if (user == null) {
+      return [];
+    }
     final friends = <UserEntity>[];
     for (final friendUid in user.friends) {
       try {
-        friends.add(await getUser(friendUid));
+        final friend = await getUser(friendUid);
+        if (friend == null) {
+          continue;
+        }
+        friends.add(friend);
       } catch (e) {
         // Friend not found, skip
       }

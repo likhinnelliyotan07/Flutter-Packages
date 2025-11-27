@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../domain/entities/user_entity.dart';
 import '../../domain/entities/chat_entity.dart';
@@ -10,7 +12,7 @@ import '../models/story_model.dart';
 
 abstract class FirebaseFirestoreDataSource {
   // User operations
-  Future<UserEntity> getUser(String uid);
+  Future<UserEntity?> getUser(String uid);
   Future<List<UserEntity>> searchUsers(String query);
   Future<void> updateUser(UserEntity user);
   Stream<UserEntity> getUserStream(String uid);
@@ -49,6 +51,8 @@ abstract class FirebaseFirestoreDataSource {
   Future<void> deleteStory(String storyId);
   Future<void> viewStory(String storyId, String userId);
   Stream<List<StoryEntity>> getStoriesStream(String userId);
+
+  Future<UserEntity> createUser(String uid, Map<String, dynamic> data);
 }
 
 class FirebaseFirestoreDataSourceImpl implements FirebaseFirestoreDataSource {
@@ -58,10 +62,10 @@ class FirebaseFirestoreDataSourceImpl implements FirebaseFirestoreDataSource {
 
   // User operations
   @override
-  Future<UserEntity> getUser(String uid) async {
+  Future<UserEntity?> getUser(String uid) async {
     final doc = await firestore.collection('users').doc(uid).get();
     if (!doc.exists) {
-      throw Exception('User not found');
+      return null;
     }
     return UserModel.fromJson(doc.data()!..['uid'] = uid);
   }
@@ -81,10 +85,18 @@ class FirebaseFirestoreDataSourceImpl implements FirebaseFirestoreDataSource {
 
   @override
   Future<void> updateUser(UserEntity user) async {
+    final UserModel userModel = user.toUserModel();
+    log('userModel: ${userModel.toJson()}');
     await firestore
         .collection('users')
         .doc(user.uid)
-        .update((user as UserModel).toJson());
+        .update(userModel.toJson());
+  }
+
+  @override
+  Future<UserEntity> createUser(String uid, Map<String, dynamic> data) async {
+    final doc = await firestore.collection('users').doc(uid).set(data);
+    return UserModel.fromJson(data..['uid'] = uid);
   }
 
   @override

@@ -66,7 +66,11 @@ class AuthRepositoryImpl implements AuthRepository {
     final user = await authDataSource.signInWithGoogle();
     // Ensure user exists in Firestore
     try {
-      return await firestoreDataSource.getUser(user.uid);
+      final userData = await firestoreDataSource.getUser(user.uid);
+      if (userData == null) {
+        throw Exception('User not found');
+      }
+      return userData;
     } catch (e) {
       // Create user in Firestore if doesn't exist
       await firestoreDataSource.updateUser(user);
@@ -79,7 +83,11 @@ class AuthRepositoryImpl implements AuthRepository {
     final user = await authDataSource.signInWithApple();
     // Ensure user exists in Firestore
     try {
-      return await firestoreDataSource.getUser(user.uid);
+      final userData = await firestoreDataSource.getUser(user.uid);
+      if (userData == null) {
+        throw Exception('User not found');
+      }
+      return user;
     } catch (e) {
       // Create user in Firestore if doesn't exist
       await firestoreDataSource.updateUser(user);

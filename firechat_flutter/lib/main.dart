@@ -1,3 +1,6 @@
+import 'package:firechat_flutter/presentation/bloc/chat/chat_bloc.dart';
+import 'package:firechat_flutter/presentation/bloc/story/story_bloc.dart';
+import 'package:firechat_flutter/presentation/bloc/user/user_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -33,6 +36,16 @@ class MyApp extends StatelessWidget {
           value: InjectionContainer.instance.authBloc
             ..add(AuthCheckRequested()),
         ),
+        BlocProvider<ChatBloc>.value(
+          value: InjectionContainer.instance.chatBloc,
+        ),
+        BlocProvider<StoryBloc>.value(
+          value: InjectionContainer.instance.storyBloc,
+        ),
+        BlocProvider<UserBloc>.value(
+          value: InjectionContainer.instance.userBloc,
+        ),
+        
       ],
       child: ScreenUtilInit(
         designSize: const Size(375, 812), // iPhone X design size

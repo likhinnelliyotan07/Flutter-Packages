@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import '../../domain/entities/user_entity.dart';
 
 class UserModel extends UserEntity {
@@ -26,17 +28,17 @@ class UserModel extends UserEntity {
       bio: json['bio'] as String?,
       isOnline: json['isOnline'] as bool? ?? false,
       lastSeen: json['lastSeen'] != null
-          ? DateTime.parse(json['lastSeen'] as String)
+          ? DateTime.tryParse(json['lastSeen'].toString())
           : null,
       friends: List<String>.from(json['friends'] as List? ?? []),
       friendRequests: List<String>.from(json['friendRequests'] as List? ?? []),
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      updatedAt: DateTime.parse(json['updatedAt'] as String),
+      createdAt: DateTime.tryParse(json['createdAt'].toString()) ?? DateTime.now(),
+      updatedAt: DateTime.tryParse(json['updatedAt'].toString()) ?? DateTime.now(),
     );
   }
 
   Map<String, dynamic> toJson() {
-    return {
+    final data = {
       'uid': uid,
       'email': email,
       'displayName': displayName,
@@ -50,6 +52,8 @@ class UserModel extends UserEntity {
       'createdAt': createdAt.toIso8601String(),
       'updatedAt': updatedAt.toIso8601String(),
     };
+    log('UserModel toJson: $data');
+    return data;
   }
 
   UserModel copyWith({

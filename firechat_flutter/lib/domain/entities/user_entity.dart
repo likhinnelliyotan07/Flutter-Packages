@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:firechat_flutter/data/models/user_model.dart';
 
 class UserEntity extends Equatable {
   final String uid;
@@ -44,4 +45,21 @@ class UserEntity extends Equatable {
     createdAt,
     updatedAt,
   ];
+
+  UserModel toUserModel() {
+    return UserModel(
+      uid: uid,
+      email: email,
+      displayName: displayName,
+      photoUrl: photoUrl,
+      phoneNumber: phoneNumber,
+      bio: bio,
+      isOnline: isOnline,
+      lastSeen: lastSeen,
+      friends: friends,
+      friendRequests: friendRequests,
+      createdAt: createdAt,
+      updatedAt: updatedAt,
+    );
+  }
 }

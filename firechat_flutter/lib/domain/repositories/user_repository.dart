@@ -1,7 +1,8 @@
 import '../entities/user_entity.dart';
 
 abstract class UserRepository {
-  Future<UserEntity> getUser(String uid);
+  Future<UserEntity?> getUser(String uid);
+  Future<UserEntity> createUser(String uid,Map<String,dynamic> data);
   Future<List<UserEntity>> searchUsers(String query);
   Future<void> updateUser(UserEntity user);
   Future<void> uploadProfilePhoto(String uid, String filePath);

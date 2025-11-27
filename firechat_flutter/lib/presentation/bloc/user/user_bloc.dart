@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../domain/repositories/user_repository.dart';
 import '../../../domain/entities/user_entity.dart';
@@ -96,7 +98,9 @@ class UserBloc extends Bloc<UserEvent, UserState> {
     try {
       await userRepository.uploadProfilePhoto(event.uid, event.filePath);
       final user = await userRepository.getUser(event.uid);
-      emit(UserUpdated(user: user));
+      if (user != null) {
+        emit(UserUpdated(user: user));
+      }
     } catch (e) {
       emit(UserError(message: e.toString()));
     }
@@ -108,7 +112,20 @@ class UserBloc extends Bloc<UserEvent, UserState> {
   ) async {
     emit(UserLoading());
     try {
-      final currentUser = await userRepository.getUser(event.uid);
+      UserEntity? currentUser = await userRepository.getUser(event.uid);
+      
+
+      currentUser ??= await userRepository.createUser(event.uid, {
+        'displayName': event.displayName,
+        'photoUrl': null,
+        'phoneNumber': null,
+        'bio': null,
+        'isOnline': false,
+        'lastSeen': null,
+        'createdAt': DateTime.now(),
+        'updatedAt': DateTime.now(),
+      });
+
       // Create updated user entity
       final updatedUser = UserEntity(
         uid: event.uid,
